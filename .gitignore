@@ -1,0 +1,6 @@
+tdlib-1.8.64/tools/
+tdlib-1.8.64/release/
+tdlib-1.8.64/out/
+dl/
+*.ipa
+__pycache__/

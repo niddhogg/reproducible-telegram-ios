@@ -1,0 +1,29 @@
+diff --git a/apple/internal/codesigning_support.bzl b/apple/internal/codesigning_support.bzl
+index f70e9d3..ef68a40 100644
+--- a/apple/internal/codesigning_support.bzl
++++ b/apple/internal/codesigning_support.bzl
+@@ -77,6 +77,9 @@ def _codesignopts_from_rule_ctx(ctx):
+ 
+ def _preferred_codesigning_identity(platform_prerequisites):
+     """Returns the preferred codesigning identity from platform prerequisites"""
++    # REPRO PATCH: ad-hoc signature (no fake identity in the keychain). Done here, not with a build setting, so the
++    # configuration hash and every compile action stay as in Telegram's CI. Signatures are not compared.
++    return _ADHOC_PSEUDO_IDENTITY
+     if not platform_prerequisites.platform.is_device:
+         return _ADHOC_PSEUDO_IDENTITY
+     build_settings = platform_prerequisites.build_settings
+diff --git a/tools/plisttool/plisttool.py b/tools/plisttool/plisttool.py
+index 2b7eecc..3c7d8e1 100644
+--- a/tools/plisttool/plisttool.py
++++ b/tools/plisttool/plisttool.py
+@@ -1210,7 +1210,9 @@ class EntitlementsTask(PlistToolTask):
+     # There also are CreationDate "xxx" and "TimeToLive" keys (date and
+     # integer), but just checking "ExpirationDate" seems better.
+     expire = self._profile_metadata.get('ExpirationDate')
+-    if expire and expire < datetime.datetime.now():
++    # REPRO PATCH (reproduction of 13.5 after its fake-codesigning profiles expired on 2026-10-30): the expiry check only
++    # raises; it changes no output. Everything else in plisttool is untouched.
++    if False and expire and expire < datetime.datetime.now():
+       raise PlistToolError(ENTITLEMENTS_PROFILE_HAS_EXPIRED % (
+           self.target, expire.isoformat()))
+ 

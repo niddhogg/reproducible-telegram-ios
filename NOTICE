@@ -1,0 +1,10 @@
+The MIT license (LICENSE) covers this repository's scripts and documents.
+
+Not under MIT:
+  13.5/patches/rules_apple.patch changes rules_apple and is under its license, Apache-2.0 (LICENSES/Apache-2.0.txt).
+    Source: https://github.com/bazelbuild/rules_apple
+  13.5/patches/telegram-ios.patch and 13.5/controls/oneword.patch change Telegram-iOS
+    (https://github.com/TelegramMessenger/Telegram-iOS), which has no license file; they are offered under whatever terms
+    that code has, GPL-2.0 (LICENSES/GPL-2.0.txt) included.
+
+Not affiliated with Telegram, Swiftgram or Apple.

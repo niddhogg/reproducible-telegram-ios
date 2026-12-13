@@ -1,0 +1,7 @@
+[arm64] theirs 1475 objects: identical 1474, Xcode version stub 1, differ 0, not built by us 0; ours left over 0
+   STUB    TDLibFramework_vers.o: only the expected text and the number 1.0
+[arm64_32] theirs 1475 objects: identical 1474, Xcode version stub 1, differ 0, not built by us 0; ours left over 0
+   STUB    TDLibFramework_vers.o: only the expected text and the number 1.0
+[armv7k] theirs 1475 objects: identical 1474, Xcode version stub 1, differ 0, not built by us 0; ours left over 0
+   STUB    TDLibFramework_vers.o: only the expected text and the number 1.0
+ALL MATCH: every object identical, apart from Xcode's version stub with exactly the expected content
