@@ -163,8 +163,8 @@ nowhere public:
 Publishing, for each release, the exact build environment (paths, Xcode builds, tool versions) and a manifest of the
 build turns this from a long reconstruction into one command against the published manifest, and a few hours of
 rebuild on a Mac for anyone who wants their own. The Mac versions were much harder; see
-[telegram-macos-appstore-repro](https://github.com/niddhogg/telegram-macos-appstore-repro) and
-[telegram-macos-direct-repro](https://github.com/niddhogg/telegram-macos-direct-repro).
+[reproducible-telegram-macos-appstore](https://github.com/niddhogg/reproducible-telegram-macos-appstore) and
+[reproducible-telegram-macos-direct](https://github.com/niddhogg/reproducible-telegram-macos-direct).
 
 ## What a MATCH proves, and what it does not
 
@@ -184,6 +184,6 @@ comply with the licences"). Not affiliated with Telegram, Swiftgram or Apple.
 ## Related repositories
 
 - **[Reproducible IPA](https://github.com/niddhogg/reproducible-ipa)**: the tool and the overview: checks an App Store copy against a build from source, without decryption
-- **telegram-ios-repro** (this one): Telegram for iPhone 13.5 with its Apple Watch app (and the Watch app's TDLib) rebuilt from source: MATCH
-- **[telegram-macos-appstore-repro](https://github.com/niddhogg/telegram-macos-appstore-repro)**: Telegram for Mac 13.3.0, Mac App Store build, rebuilt from source: MATCH
-- **[telegram-macos-direct-repro](https://github.com/niddhogg/telegram-macos-direct-repro)**: Telegram for Mac 13.3.0, the build from osx.telegram.org, rebuilt from source: MATCH
+- **reproducible-telegram-ios** (this one): Telegram for iPhone 13.5 with its Apple Watch app (and the Watch app's TDLib) rebuilt from source: MATCH
+- **[reproducible-telegram-macos-appstore](https://github.com/niddhogg/reproducible-telegram-macos-appstore)**: Telegram for Mac 13.3.0, Mac App Store build, rebuilt from source: MATCH
+- **[reproducible-telegram-macos-direct](https://github.com/niddhogg/reproducible-telegram-macos-direct)**: Telegram for Mac 13.3.0, the build from osx.telegram.org, rebuilt from source: MATCH

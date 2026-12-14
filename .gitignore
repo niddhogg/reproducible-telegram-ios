@@ -4,3 +4,9 @@ tdlib-1.8.64/out/
 dl/
 *.ipa
 __pycache__/
+
+# never publish decrypted copies or downloaded store packages
+ipa_decrypted/
+*_decrypted/
+*.decrypted
+decrypted/
