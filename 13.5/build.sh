@@ -4,7 +4,7 @@
 # step. Tested on macOS 26 / Apple Silicon.
 #
 # usage: build.sh /path/to/AppStore-Telegram.ipa
-#   the App Store copy (reproducible-ipa fetch --bundle-id ph.telegra.Telegraph) is read for one thing only: the Watch app's
+#   the App Store copy (Telegram.ipa, however you get it) is read for one thing only: the Watch app's
 #   API id/hash, which Telegram's build takes as arguments and which every App Store copy carries in plain text. They are
 #   passed to the build; Make.py prints its whole command line, so their values are replaced in the output shown here.
 set -euo pipefail

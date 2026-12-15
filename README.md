@@ -19,12 +19,12 @@ before encryption.
 
 ```
 git clone https://github.com/niddhogg/reproducible-ipa ../reproducible-ipa
-../reproducible-ipa/reproducible-ipa fetch --bundle-id ph.telegra.Telegraph --version-id 896515099 -o dl/
-../reproducible-ipa/reproducible-ipa dl/ph.telegra.Telegraph.ipa 13.5/manifest.json
+../reproducible-ipa/reproducible-ipa Telegram.ipa 13.5/manifest.json
 ```
 
-`fetch` uses [ipatool](https://github.com/majd/ipatool) with your own Apple Account; `--version-id 896515099` gets exactly
-13.5, also after newer versions are out (13.5 was the current version on 2026-12-10). This trusts
+`Telegram.ipa` is the App Store copy of 13.5 (37946) with its Watch app; the tool does not download it (its README lists
+ways). Its external version id is 896515099: third-party downloaders such as ipatool fetch exactly 13.5 with it, also
+after newer versions are out (13.5 was the current version on 2026-12-10). This trusts
 [13.5/manifest.json](13.5/manifest.json), that is, that we built it honestly from Telegram's source. To trust nobody but
 Apple and your own tools, rebuild it (below) and make your own manifest.
 
@@ -52,7 +52,7 @@ Apple and your own tools, rebuild it (below) and make your own manifest.
    and ends up in the binary; never take over a real user's home folder.)
 3. Install Xcode 27.1 and 26.5 at the paths above; `sudo xcode-select -s /Applications/Xcode_27.1.app` (a setting for the
    whole Mac: note what `xcode-select -p` says before, and set it back afterwards).
-4. Download your App Store copy (`fetch` above), then run [13.5/build.sh](13.5/build.sh) with it. It applies the
+4. Get your App Store copy (above), then run [13.5/build.sh](13.5/build.sh) with it. It applies the
    [patches](13.5/patches), makes the missing WidgetRuntime profile, reads the Watch app's API id/hash from your copy (they
    are build arguments, not in the repository; every App Store copy carries them), hides them in the output it shows, and
    builds the way Telegram's CI does (`build-system/Make/Make.py`).
